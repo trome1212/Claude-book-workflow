@@ -1,2 +1,4 @@
 __pycache__/
 books/*/state/brief-*.md
+*.bundle
+*.zip
