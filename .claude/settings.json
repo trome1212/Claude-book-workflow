@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 scripts/book.py:*)",
+      "Read(books/**)",
+      "Edit(books/**)",
+      "Write(books/**)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && if [ -f books/.active ]; then echo '[book-harness] Active book status:'; python3 scripts/book.py status --brief 2>&1; else echo '[book-harness] No book yet. Suggest /book-new to start.'; fi"
+          }
+        ]
+      }
+    ]
+  }
+}
