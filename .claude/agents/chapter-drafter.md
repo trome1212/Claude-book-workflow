@@ -1,7 +1,7 @@
 ---
 name: chapter-drafter
 description: Writes the full prose of one chapter from its drafting brief. Use in the drafting phase of the book pipeline, one chapter per invocation.
-tools: Read, Write, Glob, Grep
+tools: Read, Write, Glob, Grep, Bash
 model: inherit
 ---
 
@@ -22,6 +22,8 @@ How to write it:
 - Separate scenes with a centered `* * *` line.
 - End on the chapter's planned hook.
 - If the chapter is long, write it in several passes: write scenes 1-2 with Write, then append the rest with further writes. Never leave a placeholder or "[continue]".
+
+Before finishing, run `python3 scripts/book.py wc N`. If it says SHORT or LONG, expand or trim until it says OK. Use Bash only for that command.
 
 Do not edit any file other than `drafts/chNN.md`.
 

@@ -11,7 +11,7 @@ Follow the orchestration rules in CLAUDE.md. You are the orchestrator: delegate 
 
 1. Run `python3 scripts/book.py status`, and read `config.json` for the autonomy setting. If the options say `auto`, run without checkpoints this time.
 2. **Bible.** If the bible files are still templates, launch **worldbuilder**, then run `python3 scripts/book.py phase bible`. At a checkpoint, summarize the bible and stop for approval.
-3. **Outline.** If `outline/` has no chapter files, launch **outliner**, run `python3 scripts/book.py phase outline`, then `python3 scripts/book.py status`. At a checkpoint, show the act structure and stop for approval.
+3. **Outline.** If `outline/` has no chapter files, launch **outliner**, then **continuity-editor** in outline audit mode (re-run **outliner** once if issues remain), then run `python3 scripts/book.py phase outline`, then `python3 scripts/book.py status`. At a checkpoint, show the act structure and stop for approval.
 4. **Drafting.** Run `python3 scripts/book.py phase drafting`. Then loop: run `python3 scripts/book.py next`. While it names a chapter, run the **chapter cycle** from CLAUDE.md for that chapter.
    - After each chapter, print one progress line: `ch N | words | score | passes`.
    - At a checkpoint, when the chapter just finished ends an act or part in `outline/outline.md`, stop and give the author a short act report: summaries, scores, and any flagged chapters.

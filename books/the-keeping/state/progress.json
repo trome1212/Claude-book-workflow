@@ -1,0 +1,120 @@
+{
+  "phase": "polishing",
+  "chapters": {
+    "1": {
+      "status": "reviewed",
+      "passes": 2,
+      "words": 2334,
+      "score": 7.0,
+      "passed": false
+    },
+    "2": {
+      "status": "reviewed",
+      "passes": 2,
+      "words": 2136,
+      "score": 9.0,
+      "passed": true
+    },
+    "3": {
+      "status": "reviewed",
+      "passes": 1,
+      "words": 2279,
+      "score": 8.0,
+      "passed": true
+    }
+  },
+  "log": [
+    {
+      "at": "2026-12-10T20:44:47Z",
+      "event": "created"
+    },
+    {
+      "at": "2026-12-10T20:44:47Z",
+      "event": "phase -> bible"
+    },
+    {
+      "at": "2026-12-10T20:52:37Z",
+      "event": "phase -> outline"
+    },
+    {
+      "at": "2026-12-10T20:52:38Z",
+      "event": "phase -> drafting"
+    },
+    {
+      "at": "2026-12-10T20:54:17Z",
+      "event": "ch1 -> drafted"
+    },
+    {
+      "at": "2026-12-10T20:58:09Z",
+      "event": "ch1 -> reviewed (score 4.0)"
+    },
+    {
+      "at": "2026-12-10T21:00:00Z",
+      "event": "ch1 -> revised"
+    },
+    {
+      "at": "2026-12-10T21:02:37Z",
+      "event": "ch1 -> reviewed (score 6.0)"
+    },
+    {
+      "at": "2026-12-10T21:03:06Z",
+      "event": "ch1 -> revised"
+    },
+    {
+      "at": "2026-12-10T21:04:52Z",
+      "event": "ch1 -> reviewed (score 7.0)"
+    },
+    {
+      "at": "2026-12-10T21:06:54Z",
+      "event": "ch2 -> drafted"
+    },
+    {
+      "at": "2026-12-10T21:10:47Z",
+      "event": "ch2 -> reviewed (score 7.0)"
+    },
+    {
+      "at": "2026-12-10T21:11:40Z",
+      "event": "ch2 -> revised"
+    },
+    {
+      "at": "2026-12-10T21:13:38Z",
+      "event": "ch2 -> reviewed (score 7.0)"
+    },
+    {
+      "at": "2026-12-10T21:13:56Z",
+      "event": "ch2 -> revised"
+    },
+    {
+      "at": "2026-12-10T21:15:33Z",
+      "event": "ch2 -> reviewed (score 9.0)"
+    },
+    {
+      "at": "2026-12-10T21:17:31Z",
+      "event": "ch3 -> drafted"
+    },
+    {
+      "at": "2026-12-10T21:21:42Z",
+      "event": "ch3 -> reviewed (score 5.0)"
+    },
+    {
+      "at": "2026-12-10T21:23:10Z",
+      "event": "ch3 -> revised"
+    },
+    {
+      "at": "2026-12-10T21:26:23Z",
+      "event": "ch3 -> reviewed (score 8.0)"
+    },
+    {
+      "at": "2026-12-10T21:26:23Z",
+      "event": "phase -> polishing"
+    },
+    {
+      "at": "2026-12-10T21:26:24Z",
+      "event": "phase -> done"
+    },
+    {
+      "at": "2026-12-10T21:26:27Z",
+      "event": "phase -> polishing"
+    }
+  ]
+}

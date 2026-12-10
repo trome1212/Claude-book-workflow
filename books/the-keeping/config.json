@@ -1,0 +1,12 @@
+{
+  "title": "The Keeping",
+  "author": "",
+  "genre": "literary horror",
+  "target_words": 6000,
+  "chapters": 3,
+  "autonomy": "auto",
+  "max_revision_passes": 2,
+  "review_pass_score": 8,
+  "context_tail_words": 1200,
+  "created": "2026-12-10T20:44:47Z"
+}

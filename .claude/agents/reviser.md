@@ -1,7 +1,7 @@
 ---
 name: reviser
 description: Revises one chapter by applying the critic's review and the continuity editor's issues. Use when a chapter's review score is below the pass threshold.
-tools: Read, Write, Edit, Glob, Grep
+tools: Read, Write, Edit, Glob, Grep, Bash
 model: inherit
 ---
 
@@ -14,6 +14,8 @@ You will be given a book directory and a chapter number N.
 3. Keep everything listed under "What works". Don't rewrite strong passages for the sake of it.
 4. Keep the chapter within ±15% of its target length.
 5. Use Edit for targeted fixes. Rewrite whole scenes with Write only when a structural note requires it.
+
+Before finishing, run `python3 scripts/book.py wc N` and get it to OK. Use Bash only for that command.
 
 Do not edit any other file.
 

@@ -11,6 +11,7 @@ Usage:
   python3 scripts/book.py set <ch> <status>          # planned|drafted|reviewed|revised|final
   python3 scripts/book.py next                       # next chapter that needs work
   python3 scripts/book.py brief <ch>                 # build the drafting context pack for a chapter
+  python3 scripts/book.py wc <ch>                    # chapter word count vs target
   python3 scripts/book.py phase <phase>              # record pipeline phase
   python3 scripts/book.py assemble                   # stitch chapters into manuscript/book.md
   python3 scripts/book.py export [epub docx pdf]     # pandoc export (default: epub docx)
@@ -167,7 +168,7 @@ def next_chapter(prog, max_passes=2):
             return f"review chapter {n}"
         if c["status"] == "reviewed" and not c.get("passed") and not exhausted:
             return f"revise chapter {n}"
-        if c["status"] == "revised" and not exhausted:
+        if c["status"] == "revised":  # every revision gets re-reviewed, even the last one
             return f"review chapter {n}"
     if chs:
         return "polish / export"
@@ -234,7 +235,11 @@ def cmd_brief(a):
             parts.append(f"\n---\n## {title}\n\n{text}\n")
 
     section("Style guide", d / "bible" / "style.md")
-    section("Book outline (arc)", d / "outline" / "outline.md")
+    arc = arc_summary(d / "outline" / "outline.md")
+    if arc:
+        parts.append(f"\n---\n## Book arc (summary)\n\n{arc}\n")
+    else:
+        section("Book outline (arc)", d / "outline" / "outline.md")
     section("Story so far (chapter summaries)", d / "state" / "summaries.md")
     section("Current story state (continuity)", d / "state" / "continuity.md")
     section(f"THIS CHAPTER'S PLAN (chapter {n})", plan)
@@ -253,6 +258,24 @@ def cmd_brief(a):
     out = d / "state" / f"brief-ch{n:02d}.md"
     out.write_text("".join(parts))
     print(f"wrote {out.relative_to(ROOT)} ({words(out):,} words)")
+
+
+def arc_summary(path):
+    """Return just the '## Arc summary' section of outline.md, if the outliner wrote one."""
+    if not path.exists():
+        return ""
+    m = re.search(r"^## Arc summary\s*\n(.*?)(?=^## |\Z)", path.read_text(), flags=re.M | re.S)
+    return m.group(1).strip() if m else ""
+
+
+def cmd_wc(a):
+    d = book_dir()
+    cfg = load(d / "config.json")
+    n = words(ch_file(d, a.chapter))
+    t = chapter_target(cfg)
+    lo, hi = int(t * 0.85), int(t * 1.15)
+    verdict = "OK" if lo <= n <= hi else ("SHORT" if n < lo else "LONG")
+    print(f"chapter {a.chapter}: {n:,} words (target {t:,}, allowed {lo:,}-{hi:,}) {verdict}")
 
 
 def chapter_target(cfg):
@@ -317,6 +340,7 @@ def main():
     st.add_argument("--score", type=float); st.set_defaults(f=cmd_set)
     ph = sp.add_parser("phase"); ph.add_argument("phase"); ph.set_defaults(f=cmd_phase)
     b = sp.add_parser("brief"); b.add_argument("chapter"); b.set_defaults(f=cmd_brief)
+    w = sp.add_parser("wc"); w.add_argument("chapter"); w.set_defaults(f=cmd_wc)
     sp.add_parser("assemble").set_defaults(f=cmd_assemble)
     e = sp.add_parser("export"); e.add_argument("formats", nargs="*"); e.set_defaults(f=cmd_export)
     a = p.parse_args()

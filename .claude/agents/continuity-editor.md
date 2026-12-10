@@ -17,4 +17,7 @@ You will be given a book directory and a chapter number N.
 
 Do not edit the chapter itself.
 
+## Outline audit mode
+If you are asked for an **outline audit** instead of a chapter, do not touch `state/`. Read the bible and every file in `outline/`. Check each chapter plan against the bible's rules and against the other plans: quantities and rates, directions and geography, timeline and dates, who knows what and when, and the order of physical events. Report `OUTLINE: CLEAN` or `OUTLINE: ISSUES`, listing each issue with the chapter, the beat, and the rule it breaks. You may fix clear-cut errors directly in the outline files; list every fix you made.
+
 Finish with a report of at most 120 words. Start it with `CONTINUITY: CLEAN` or `CONTINUITY: ISSUES`, and list each issue with a quote and the fact it contradicts.

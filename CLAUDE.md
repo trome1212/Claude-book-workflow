@@ -45,6 +45,7 @@ For chapter N in book directory D, with `max = config.max_revision_passes` and `
 5. If X < threshold and passes < max:
    - **reviser** (D, N, plus the continuity issues) edits the chapter. Run `python3 scripts/book.py set N revised`.
    - Go back to step 3: continuity, then the critic again.
-6. If the chapter still hasn't passed after `max` passes, `book.py status` flags it automatically. Leave it flagged and move on; the author decides later.
+6. A revised chapter is always re-reviewed, including after the last allowed pass, so its final score is recorded.
+7. If the chapter still hasn't passed after `max` passes, `book.py status` flags it automatically. Leave it flagged and move on; the author decides later.
 
 If an agent fails or returns nothing, retry once. If it fails a second time, stop and tell the author.
